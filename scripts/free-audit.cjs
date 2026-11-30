@@ -64,7 +64,7 @@ function parseDbQuestions(html) {
     const key = normalize(q && (q.q || q.question));
     if (key && seen.has(key)) duplicateQuestions.push({ index: i, question: String(q.q || q.question).slice(0, 120) });
     if (key) seen.add(key);
-    if (!q || typeof q !== 'object') malformed.push('Question ' + i + ' is not an object.');
+    if (!q || typeof q !== 'object' || Array.isArray(q)) malformed.push('Question ' + i + ' is not a plain object.');
     else {
       if (!key) malformed.push('Question ' + i + ' has no prompt.');
       const type = q.type || 'choice';
