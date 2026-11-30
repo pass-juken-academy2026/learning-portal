@@ -1,14 +1,11 @@
 name: Scheduled 11-repository audit
 
 on:
-  workflow_dispatch:
   pull_request:
     paths:
       - "scripts/automation-audit.py"
       - "scripts/test-automation-audit.py"
       - ".github/workflows/repository-audit.yml"
-  schedule:
-    - cron: "23 18 * * 0"
   push:
     paths:
       - "scripts/automation-audit.py"
