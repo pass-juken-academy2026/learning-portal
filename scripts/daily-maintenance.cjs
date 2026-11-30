@@ -277,6 +277,12 @@ async function main() {
     return;
   }
 
+  // Permanent free-only safeguard: this maintenance script currently depends on paid API generation/review.
+  // Never call paid endpoints, even if secrets or write gates are configured accidentally.
+  info('Paid API generation/review is prohibited by the project free-only policy; validation-only run.');
+  out('changed', 'false'); out('summary', 'Question generation disabled: paid API dependency is prohibited; validation-only.');
+  return;
+
   if (!writesEnabled(process.env.A_PLAN_WRITE_ENABLED)) {
     info('A_PLAN_WRITE_ENABLED is not true; automatic generation is disabled.');
     out('changed', 'false'); out('summary', 'Automatic generation disabled by explicit write gate.');
