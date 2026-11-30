@@ -1,9 +1,6 @@
 name: Gated A-plan question maintenance
 
 on:
-  schedule:
-    - cron: "25 20 * * *"
-  workflow_dispatch:
   pull_request:
     paths:
       - ".github/workflows/gated-a-plan-maintenance.yml"
