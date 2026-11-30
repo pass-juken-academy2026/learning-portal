@@ -32,7 +32,8 @@ jobs:
       - run: node tests/daily-maintenance.test.cjs
 
   maintain:
-    if: ${{ github.event_name != 'pull_request' }}
+    # Hard-disabled: the A-plan workflow contains a paid API maintenance path. Free-only policy forbids enabling it.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
