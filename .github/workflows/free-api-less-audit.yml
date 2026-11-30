@@ -1,7 +1,6 @@
 name: Free API-less repository audit
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -10,8 +9,6 @@ on:
       - "scripts/contrast-visibility-audit.py"
       - "scripts/free-audit.cjs"
       - "tests/free-audit.test.cjs"
-  schedule:
-    - cron: "35 20 * * 1"
   pull_request:
     paths:
       - ".github/workflows/free-api-less-audit.yml"
