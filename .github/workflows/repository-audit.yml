@@ -36,11 +36,3 @@ jobs:
         run: python scripts/automation-audit.py --self-test
       - name: Audit the approved 11 repositories (read-only)
         run: python scripts/automation-audit.py
-      - name: Upload audit report even if audit fails
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: repository-audit-report
-          path: automation-reports/
-          if-no-files-found: warn
-          retention-days: 90
