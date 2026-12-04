@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Install Playwright
-        run: npm install --no-save playwright
+        run: npm install --no-save --save-exact playwright@1.65.2
         timeout-minutes: 5
       - name: Install Chromium
         run: npx playwright install chromium
