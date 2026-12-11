@@ -173,10 +173,10 @@ function walkJavaScriptFiles(root, relative = '') {
   const base = path.join(root, relative);
   const found = [];
   for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
-    if (['.git', 'node_modules', 'vendor', '.github', 'tests', 'scripts'].includes(entry.name)) continue;
+    if (['.git', 'node_modules', 'vendor', '.github', 'tests'].includes(entry.name)) continue;
     const rel = path.join(relative, entry.name);
     if (entry.isDirectory()) found.push(...walkJavaScriptFiles(root, rel));
-    else if (entry.isFile() && /\.m?js$/i.test(entry.name)) found.push(rel);
+    else if (entry.isFile() && /\.m?js$/i.test(entry.name) && rel.split(path.sep).join('/') !== 'scripts/free-audit.cjs') found.push(rel);
   }
   return found;
 }
