@@ -495,3 +495,14 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - パネル・科目カード・レベルカード・メニューカード・単元選択・演習カード・フォーム・正誤表示・表をダークテーマに合わせた。
 - commit：`cf2fee698ac919f695bb6e7f823d21b4193de689`。UI監査 run `48830488074`、静的検証 run `48830488022`、Pages公開 run `48830487955`、Pages build run `48830485234` は確認時点で queued。
 - 高校社会の配色変更 commit `855c4b290fc64150c2085ebc0e4ebadb65d28187` はUI監査 run `48830407866`、静的検証 run `48830407853`、Pages公開 run `48830407924` が確認時点で in_progress。
+
+
+### 2026-12-12 英語・中学3サイト・埼玉県入試数学の共通テーマ反映
+
+- `english-study/index.html`：既存9メニューと各モードの単元・難易度選択を維持し、背景・パネル・カード・ボタン・入力欄を濃紺／青／シアン系へ変更。commit `2594a628271070dbd6e4754eefe3cf7a952d6831`。UI監査 run `48830897530` とPages公開 run `48830897471` は確認時点で in_progress。静的検証 `48830897549`、追加静的検証 `48830898014`、共通テスト刺激品質 `48830897517` は success。
+- `junior-japanese/index.html`：既存9メニュー・選択肢・解説機能を維持して濃紺／青／シアン系へ変更。commit `3bf969d2f3562b074a87f800853a0df35035c7dc`。UI監査 `48830905540`、Pages公開 `48830905644` は in_progress。静的検証 `48830905504` は success。
+- `junior-science/index.html`：既存9メニュー・問題データを維持して同テーマへ変更。commit `088fb9d3d11a75e9744a41ac25c28980a64ac70d`。UI監査 `48830914433`、Pages公開 `48830914385` は in_progress。静的検証 `48830914465` は success。
+- `junior-social-studies/index.html`：既存9メニュー・問題データを維持して同テーマへ変更。commit `41212cc5be7aacbc5d3019936445657034bec84f`。UI監査 `48830924912`、Pages公開 `48830924806` は in_progress。静的検証 `48830924827` は success。
+- `math-juken-saitama/index.html`：既存ダッシュボード、サイドバー、9学習メニュー、遷移先を維持し、全体を濃紺／青／シアン系へ変更。commit `37d1e5e8ed7ae4ea7f5593d5e7f2a300c15dbde0`。UI監査 run `48830971251`、静的検証 `48830971259`、Pages公開 run `48830971335`、Pages build run `48830971179` は確認時点で queued。
+- これらの変更はCSS追加のみ。問題データ、選択メニュー、JSイベント、モード識別子、遷移先は編集していない。
+- 高校理科の共通テーマ commit `cf2fee698ac919f695bb6e7f823d21b4193de689` はUI監査・静的検証・Pages公開・Pages buildがすべて success。高校社会の共通テーマ commit `855c4b290fc64150c2085ebc0e4ebadb65d28187` もUI監査・静的検証・Pages公開がすべて success。
