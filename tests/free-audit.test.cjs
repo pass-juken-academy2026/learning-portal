@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { normalize, auditHtml, auditSecurityPrivacy, parseDbQuestions } = require('../scripts/free-audit.cjs');
+const { normalize, auditHtml, auditSecurityPrivacy, auditJavaScriptSource, parseDbQuestions } = require('../scripts/free-audit.cjs');
 
 assert.equal(normalize('  Ａ   B  '), 'a b');
 const html = '<div id="x"></div><div id="x"></div><script>const a = 1;</script><a href="missing.html">x</a>';
@@ -29,6 +29,13 @@ assert.ok(riskyAudit.errors.some(message => message.includes('eval or new Functi
 assert.ok(riskyAudit.warnings.some(message => message.includes('innerHTML')));
 assert.ok(riskyAudit.warnings.some(message => message.includes('Subresource Integrity')));
 assert.ok(riskyAudit.warnings.some(message => message.includes('rel=noopener')));
+const externalScriptAudit = auditJavaScriptSource('node.innerHTML = savedValue; fetch("/local.json");', 'external.js');
+assert.deepEqual(externalScriptAudit.errors, []);
+assert.ok(externalScriptAudit.warnings.some(message => message.includes('network-request API')));
+assert.ok(externalScriptAudit.warnings.some(message => message.includes('innerHTML')));
+const dynamicCodeAudit = auditJavaScriptSource('const run = new Function("return 1");', 'unsafe.js');
+assert.ok(dynamicCodeAudit.errors.some(message => message.includes('eval or new Function')));
+
 const printWindowAudit = auditSecurityPrivacy('<script>win.document.write(escapedHtml);</script>', 'print.html');
 assert.deepEqual(printWindowAudit.errors, []);
 assert.ok(printWindowAudit.warnings.some(message => message.includes('document.write')));
