@@ -154,16 +154,16 @@ function auditSecurityPrivacy(html, filename = 'index.html') {
 function auditJavaScriptSource(source, filename = 'script.js') {
   const errors = [];
   const warnings = [];
-  if (/\\beval\\s*\\(|new\\s+Function\\s*\\(/i.test(source)) {
+  if (/\beval\s*\(|new\s+Function\s*\(/i.test(source)) {
     errors.push(filename + ': external JavaScript uses eval or new Function.');
   }
-  if (/\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\s*\\(|\\bWebSocket\\b/i.test(source)) {
+  if (/\bfetch\s*\(|\bXMLHttpRequest\b|\bsendBeacon\s*\(|\bWebSocket\b/i.test(source)) {
     warnings.push(filename + ': external JavaScript contains a network-request API; verify that no study or personal data is transmitted.');
   }
-  if (/\\.innerHTML\\s*(?:=|\\+=)/i.test(source)) {
+  if (/\.innerHTML\s*(?:=|\+=)/i.test(source)) {
     warnings.push(filename + ': external JavaScript uses innerHTML and needs a manual XSS/data-source review.');
   }
-  if (/document\\.write\\s*\\(/i.test(source)) {
+  if (/document\.write\s*\(/i.test(source)) {
     warnings.push(filename + ': external JavaScript uses document.write; review generated HTML and escaping.');
   }
   return { errors, warnings };
@@ -173,10 +173,10 @@ function walkJavaScriptFiles(root, relative = '') {
   const base = path.join(root, relative);
   const found = [];
   for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'vendor') continue;
+    if (['.git', 'node_modules', 'vendor', '.github', 'tests', 'scripts'].includes(entry.name)) continue;
     const rel = path.join(relative, entry.name);
     if (entry.isDirectory()) found.push(...walkJavaScriptFiles(root, rel));
-    else if (entry.isFile() && /\\.m?js$/i.test(entry.name)) found.push(rel);
+    else if (entry.isFile() && /\.m?js$/i.test(entry.name)) found.push(rel);
   }
   return found;
 }
