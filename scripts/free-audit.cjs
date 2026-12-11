@@ -151,6 +151,36 @@ function auditSecurityPrivacy(html, filename = 'index.html') {
   return { errors, warnings, piiFieldCount: piiFields.length, formCount: forms.length, scriptSrcCount, remoteScriptCount };
 }
 
+function auditJavaScriptSource(source, filename = 'script.js') {
+  const errors = [];
+  const warnings = [];
+  if (/\\beval\\s*\\(|new\\s+Function\\s*\\(/i.test(source)) {
+    errors.push(filename + ': external JavaScript uses eval or new Function.');
+  }
+  if (/\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\s*\\(|\\bWebSocket\\b/i.test(source)) {
+    warnings.push(filename + ': external JavaScript contains a network-request API; verify that no study or personal data is transmitted.');
+  }
+  if (/\\.innerHTML\\s*(?:=|\\+=)/i.test(source)) {
+    warnings.push(filename + ': external JavaScript uses innerHTML and needs a manual XSS/data-source review.');
+  }
+  if (/document\\.write\\s*\\(/i.test(source)) {
+    warnings.push(filename + ': external JavaScript uses document.write; review generated HTML and escaping.');
+  }
+  return { errors, warnings };
+}
+
+function walkJavaScriptFiles(root, relative = '') {
+  const base = path.join(root, relative);
+  const found = [];
+  for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'vendor') continue;
+    const rel = path.join(relative, entry.name);
+    if (entry.isDirectory()) found.push(...walkJavaScriptFiles(root, rel));
+    else if (entry.isFile() && /\\.m?js$/i.test(entry.name)) found.push(rel);
+  }
+  return found;
+}
+
 function walkHtmlFiles(root, relative = '') {
   const base = path.join(root, relative);
   const found = [];
@@ -165,7 +195,9 @@ function walkHtmlFiles(root, relative = '') {
 
 function runAudit(targetDir, repo) {
   const htmlFiles = walkHtmlFiles(targetDir).sort();
+  const javascriptFiles = walkJavaScriptFiles(targetDir).sort();
   const files = [];
+  const javascriptReports = [];
   const errors = [];
   const warnings = [];
   const banks = [];
@@ -197,6 +229,14 @@ function runAudit(targetDir, repo) {
       if (bank.duplicateQuestions.length) warnings.push(relativeName + ': duplicate DB question prompts: ' + bank.duplicateQuestions.length);
     }
   }
+  for (const relativeName of javascriptFiles) {
+    const full = path.join(targetDir, relativeName);
+    const source = fs.readFileSync(full, 'utf8');
+    const security = auditJavaScriptSource(source, relativeName.split(path.sep).join('/'));
+    errors.push(...security.errors);
+    warnings.push(...security.warnings);
+    javascriptReports.push({ filename: relativeName.split(path.sep).join('/'), bytes: Buffer.byteLength(source, 'utf8'), security });
+  }
   const uniquePromptCounts = new Map();
   for (const bank of banks) {
     for (const key of bank.promptKeys || []) {
@@ -214,7 +254,7 @@ function runAudit(targetDir, repo) {
   }
   return {
     repository: repo, generatedAt: new Date().toISOString(), mode: 'free-read-only-audit',
-    htmlFileCount: htmlFiles.length, files, bank, banks,
+    htmlFileCount: htmlFiles.length, javascriptFileCount: javascriptFiles.length, files, javascriptFiles: javascriptReports, bank, banks,
     repeatedPromptGroupsAcrossDetectedBanks: [...uniquePromptCounts.entries()].filter(([, count]) => count > 1).length,
     errors, warnings, passed: errors.length === 0
   };
@@ -241,7 +281,9 @@ function main() {
     '- Forms: ' + report.files.reduce((sum, f) => sum + (f.security?.formCount || 0), 0),
     '- Script src references (including local files): ' + report.files.reduce((sum, f) => sum + (f.security?.scriptSrcCount || 0), 0),
     '- Remote script URLs: ' + report.files.reduce((sum, f) => sum + (f.security?.remoteScriptCount || 0), 0),
-    '- Network/dynamic-code/PII submission findings are errors; innerHTML and missing SRI are warnings.',
+    '- External JavaScript files scanned: ' + (report.javascriptFileCount ?? 0),
+    '- Network APIs in external JavaScript are warnings for manual review; eval/new Function are errors; innerHTML/document.write are warnings.',
+    '- Network/dynamic-code/PII submission findings in HTML inline scripts are errors; innerHTML and missing SRI are warnings.',
     '',
     '## Question bank',
     '- DB found: ' + report.bank.found,
@@ -267,4 +309,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { normalize, auditHtml, auditSecurityPrivacy, parseDbQuestions, checkScriptSyntax, runAudit };
+module.exports = { normalize, auditHtml, auditSecurityPrivacy, auditJavaScriptSource, parseDbQuestions, checkScriptSyntax, runAudit };
