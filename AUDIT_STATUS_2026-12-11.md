@@ -615,3 +615,10 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 
 - 中学社会 `junior-social-studies` の今回追加した歴史・資料統計の2問について、選択肢本文と解説の意味を照合したところ、正答indexが誤っていたため訂正。歴史問題は選択肢C（index 2）、図書館利用者数の差は「100人」（index 2）に修正。
 - 修正commit `9c8c3f3e45d317919300e34f32ade259e541c8d9`。これは自動的な選択肢数・index範囲検査だけでは検出できず、正答内容と解説の意味を人手で照合して判明した。静的・UI・公開ワークフローの再実行を確認する。
+
+
+### 2026-12-14 最終検証結果の追記
+
+- 中学数学 `junior-math` 修正commit `48d72f6a6546978ded42f945f632295de401dbdd`：静的検証、問題バンク検証、UI・レスポンシブ監査、PDF出力監査、Pages build/deployすべてsuccess。旧リポジトリ名の保存キーから現行キーへの移行処理を含む。
+- 中学社会 `junior-social-studies`：正答indexの意味照合後、選択肢順を調整して正答位置をA-D各4・4・5・4に再均衡。最終commit `d0e6a505c0d94166ec675a0320ea0a1c7782b813` の静的検証・問題バンク検証、UI・レスポンシブ監査、Pages deployすべてsuccess。途中commit `9c8c3f3e` の検証失敗（正答位置の偏り）は未解消のままにせず、最終commitで修正済み。
+- ポータル監査記録commit `8d28611f3425f076a63d76e09c1d5057d3d509c1`：クロスリポジトリHTML断片監査、UI監査、静的検証success。Pages deployはこの追記時点で実行中。
