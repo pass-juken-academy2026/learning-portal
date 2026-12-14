@@ -609,3 +609,9 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - GitHub Actions結果：静的検証success、問題バンク検証success、UI・レスポンシブ監査success、PDF出力モード監査success、Pages build/deploy success。UI監査では375px・768px・1365pxの表示、ローカルリンク、操作ボタン、localStorageの回答保存・再読み込み後の復元を確認。
 - 途中の構造整理commit `ba498ab` ではUI監査が旧localStorageキー不一致で失敗したが、上記の移行修正後のcommit `48d72f6` で全監査がsuccess。失敗を隠さず記録する。
 - 個人情報収集・ログイン・登録機能は追加していない。外部API・有料サービス・有料APIも追加していない。
+
+
+### 2026-12-14 追加訂正：中学社会の追加問題の正答index
+
+- 中学社会 `junior-social-studies` の今回追加した歴史・資料統計の2問について、選択肢本文と解説の意味を照合したところ、正答indexが誤っていたため訂正。歴史問題は選択肢C（index 2）、図書館利用者数の差は「100人」（index 2）に修正。
+- 修正commit `9c8c3f3e45d317919300e34f32ade259e541c8d9`。これは自動的な選択肢数・index範囲検査だけでは検出できず、正答内容と解説の意味を人手で照合して判明した。静的・UI・公開ワークフローの再実行を確認する。
