@@ -1,6 +1,23 @@
 'use strict';
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { normalize, auditHtml, auditSecurityPrivacy, auditJavaScriptSource, parseDbQuestions } = require('../scripts/free-audit.cjs');
+
+const automationSource = fs.readFileSync('scripts/automation-audit.py', 'utf8');
+const repoBlock = automationSource.match(/REPOS = \\[([\\s\\S]*?)\\n\\]/);
+assert.ok(repoBlock, 'scheduled audit repository list must exist');
+const scheduledRepos = [...repoBlock[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+const freeWorkflow = fs.readFileSync('.github/workflows/free-api-less-audit.yml', 'utf8');
+const matrixBlock = freeWorkflow.match(/repository:\\n([\\s\\S]*?)\\n    steps:/);
+assert.ok(matrixBlock, 'free audit repository matrix must exist');
+const freeAuditRepos = [...matrixBlock[1].matchAll(/- (pass-juken-academy2026\\/[a-z0-9-]+)/g)].map(match => match[1]);
+assert.equal(scheduledRepos.length, 11, 'scheduled audit must cover exactly 11 repositories');
+assert.equal(freeAuditRepos.length, 11, 'free audit must cover exactly 11 repositories');
+assert.deepEqual([...scheduledRepos].sort(), [...freeAuditRepos].sort(), 'all read-only audit workflows must use the same repository set');
+assert.ok(scheduledRepos.includes('pass-juken-academy2026/junior-and-highschool-english'));
+assert.ok(scheduledRepos.includes('pass-juken-academy2026/junior-math'));
+assert.ok(!scheduledRepos.includes('pass-juken-academy2026/english-study'));
+assert.ok(!scheduledRepos.includes('pass-juken-academy2026/math-juken-saitama'));
 
 assert.equal(normalize('  Ａ   B  '), 'a b');
 const html = '<div id="x"></div><div id="x"></div><script>const a = 1;</script><a href="missing.html">x</a>';
