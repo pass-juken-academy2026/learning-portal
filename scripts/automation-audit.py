@@ -20,8 +20,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 REPOS = [
-    "pass-juken-academy2026/english-study",
-    "pass-juken-academy2026/math-juken-saitama",
+    "pass-juken-academy2026/junior-and-highschool-english",
+    "pass-juken-academy2026/junior-math",
     "pass-juken-academy2026/junior-japanese",
     "pass-juken-academy2026/junior-science",
     "pass-juken-academy2026/junior-social-studies",
@@ -82,6 +82,10 @@ def self_test():
     assert parser.images == ["pic.png"]
     assert parser.buttons == 1 and parser.selects == 1
     assert len(REPOS) == 11 and len(set(REPOS)) == 11
+    assert 'pass-juken-academy2026/junior-and-highschool-english' in REPOS
+    assert 'pass-juken-academy2026/junior-math' in REPOS
+    assert 'pass-juken-academy2026/english-study' not in REPOS
+    assert 'pass-juken-academy2026/math-juken-saitama' not in REPOS
     assert len(re.findall(TERMS["common_test_mentions"], "共通テスト 模試")) == 1
     assert list(csv.reader(["a\tb"], delimiter="\t")) == [["a", "b"]]
     print("Self-test passed: HTML markers, asset references, TSV delimiter, and fixed 11-repository scope.")
