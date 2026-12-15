@@ -48,8 +48,8 @@ jobs:
       fail-fast: false
       matrix:
         repository:
-          - pass-juken-academy2026/english-study
-          - pass-juken-academy2026/math-juken-saitama
+          - pass-juken-academy2026/junior-and-highschool-english
+          - pass-juken-academy2026/junior-math
           - pass-juken-academy2026/junior-japanese
           - pass-juken-academy2026/junior-science
           - pass-juken-academy2026/junior-social-studies
