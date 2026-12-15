@@ -641,5 +641,5 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 物理は直交ベクトルの速さとモーメントの単純比例を基礎へ移動（基礎27・標準11・発展8）。熱力学第一法則の抽象的な問いを、熱200 J・内部エネルギー増加120 Jから外部への仕事80 Jを求める計算問題へ変更。
 - 地学はケプラーの法則・海洋表層循環・季節・地層累重・初期微動継続時間・赤方偏移の直接知識問題を基礎へ整理（基礎22・標準2・発展8）。
 - 正答index・選択肢順は変更していないため、既存の正答位置分布は維持。`tests/difficulty-audit.cjs` に新しい標準問題の計算値と難易度分類の回帰検査を追加。
-- 高校理科最終commit `6fdb104391d32dcfed7ad399517d5b9abe9a141a`：静的検証と難易度・問題バンク検証success、Pages build success。UI・レスポンシブ監査はこの追記時点で実行中、Pages deploy workflowはpending。
+- 高校理科最終commit `6fdb104391d32dcfed7ad399517d5b9abe9a141a`：静的検証と難易度・問題バンク検証success、Pages build success、UI・レスポンシブ監査success。Pages deploy workflowは確認時点でpending（run 49428314980）。公開完了とは未確認のため、deployの最終結果を引き続き確認する。
 - 中間commit `dc2ea31` と `8d69a316` は、後続のテスト更新前に旧テスト期待値と不一致で検証が失敗した。最終commitでテストの期待値を27基礎・11標準へ更新し、新規問題の回帰検査を追加して検証successを確認。中間失敗は最終成功で解消。
