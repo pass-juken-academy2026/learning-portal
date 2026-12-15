@@ -13,9 +13,9 @@ class FragmentAuditTests(unittest.TestCase):
         free_workflow = (root / ".github/workflows/free-api-less-audit.yml").read_text(encoding="utf-8")
         automation = (root / "scripts/automation-audit.py").read_text(encoding="utf-8")
 
-        cross_block = re.search(r"repository:\\n([\\s\\S]*?)\\n    steps:", cross_workflow)
-        free_block = re.search(r"repository:\\n([\\s\\S]*?)\\n    steps:", free_workflow)
-        scheduled_block = re.search(r"REPOS = \\[([\\s\\S]*?)\\n\\]", automation)
+        cross_block = re.search(r"repository:\n([\s\S]*?)\n    steps:", cross_workflow)
+        free_block = re.search(r"repository:\n([\s\S]*?)\n    steps:", free_workflow)
+        scheduled_block = re.search(r"REPOS = \[([\s\S]*?)\n\]", automation)
         self.assertIsNotNone(cross_block)
         self.assertIsNotNone(free_block)
         self.assertIsNotNone(scheduled_block)
