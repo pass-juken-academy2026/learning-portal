@@ -6,6 +6,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_html_fragments import audit
 
 class FragmentAuditTests(unittest.TestCase):
+    def test_cross_repository_matrix_uses_current_repository_names(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/cross-repo-fragment-audit.yml").read_text(encoding="utf-8")
+        self.assertIn("pass-juken-academy2026/junior-math", workflow)
+        self.assertIn("pass-juken-academy2026/junior-and-highschool-english", workflow)
+        self.assertNotIn("pass-juken-academy2026/math-juken-saitama", workflow)
+        self.assertNotIn("pass-juken-academy2026/english-study", workflow)
     def test_same_page_fragment_passes(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
