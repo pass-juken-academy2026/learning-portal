@@ -1,13 +1,15 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
+const repoRoot = path.resolve(__dirname, '..');
 const { normalize, auditHtml, auditSecurityPrivacy, auditJavaScriptSource, parseDbQuestions } = require('../scripts/free-audit.cjs');
 
-const automationSource = fs.readFileSync('scripts/automation-audit.py', 'utf8');
+const automationSource = fs.readFileSync(path.join(repoRoot, 'scripts/automation-audit.py'), 'utf8');
 const repoBlock = automationSource.match(/REPOS = \[([\s\S]*?)\n\]/);
 assert.ok(repoBlock, 'scheduled audit repository list must exist');
 const scheduledRepos = [...repoBlock[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
-const freeWorkflow = fs.readFileSync('.github/workflows/free-api-less-audit.yml', 'utf8');
+const freeWorkflow = fs.readFileSync(path.join(repoRoot, '.github/workflows/free-api-less-audit.yml'), 'utf8');
 const matrixBlock = freeWorkflow.match(/repository:\n([\s\S]*?)\n    steps:/);
 assert.ok(matrixBlock, 'free audit repository matrix must exist');
 const freeAuditRepos = [...matrixBlock[1].matchAll(/- (pass-juken-academy2026\/[a-z0-9-]+)/g)].map(match => match[1]);
