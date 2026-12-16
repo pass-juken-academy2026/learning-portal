@@ -701,3 +701,14 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
 
 - 追記：`pages build and deployment` run `49680315922` も completed / success を確認。中学数学の最終コミットに対する4系統の検証・デプロイがすべて成功。
+
+
+### 2026-12-16 英語の単語・熟語バンク全件構造監査
+
+- `junior-and-highschool-english/index.html` の基本単語115件、追加単語5,539件、追加熟語1,006件の生成処理を確認。重複を除いた実際の有効バンクは **6,565件**（基本115件＋重複除去後の追加単語・熟語）。初回の概算6,568件は追加単語配列内の重複3件を除去する前の数え方だったため、6,565件に訂正。
+- 既存コードは英語表現を小文字化した集合で重複を除去してから有効バンクに追加する。単語と熟語の間も同じ集合で重複を除去する構造を確認。
+- `tests/english-vocabulary-integrity.test.cjs` を追加。6,565件すべてについて、ID重複、英語表現の重複、日本語訳の欠落、難易度値、正答と3つの誤答選択肢の重複・同一化を検査する。既存の単語データは変更していない。
+- `.github/workflows/validate.yml` に全件検査を組み込んだ。
+- 最終コミット `1371dfea7390cc2e32f9c74158e76d1093bdf24e`。
+- 最終コミットのワークフロー：Validate static site run `49680677589` success、Static site validation run `49680677732` success、UI and responsive audit run `49680677722` success、English Common Test stimulus quality gate run `49680677744` success、Deploy static site to GitHub Pages run `49680677603` success、Pages build and deployment run `49680675735` success。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
