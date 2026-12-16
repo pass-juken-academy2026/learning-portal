@@ -990,3 +990,13 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 高校国語の最終コミット：`edbb97dcea821c317b8b6af849ca0933c31bc75b`。Validate static site run `49695373689` success、UI and responsive audit run `49695373814` success、GitHub Pages deploy run `49695373623` success、Pages build and deployment run `49695372084` success。
 - 今回は確認できた3問の重複・難易度を改善したもので、応用10問すべての意味的重複がないことや、公式入試問題との完全一致を保証するものではない。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-16 高校国語・基礎／標準の難易度区分を再調整
+
+- 基礎・標準の境界を再確認。直接的な漢文句意「温故而知新」「己所不欲」を基礎へ移し、文章の提案把握と資料の数値読解を標準へ移動した。基礎24問・標準12問・応用10問の構成は維持。
+- 標準の古文3問を改訂：使役文の動作主と使役者の区別、完了「ぬ」と推量「べし」の組合せ、謙譲語「奉る」と尊敬語「御覧ず」の敬意の方向を問う問題へ変更。
+- tests/difficulty-audit.cjs に難易度区分と3問の正答・解説の回帰テストを追加。
+- 高校国語最終コミット：`7b7b26aeab6d3d515a0d0fdb5dbe0b9c030f70f7`。Validate run `49695905074` success、UI/responsive audit run `49695905060` success、GitHub Pages deploy run `49695905118` success、Pages build/deployment run `49695903613` success。
+- これは現行のオリジナル問題の難易度区分を改善したもので、特定大学・年度の入試問題との完全な難易度一致を保証するものではない。全問の意味的重複が解消したとの判定でもない。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
