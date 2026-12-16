@@ -934,3 +934,13 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 最終コミット：`d32c3f133a69374ee1c3f6a90241db6d04d8e11e`。Validate static site run `49692613249` success、UI and responsive audit run `49692613382` success、GitHub Pages deploy run `49692613258` success、Pages build and deployment run `49692612114` success。
 - 今回は標準問題1問の論点重複を減らした一次改善。高校国語全46問の意味的重複が完全にないことや、公式入試との全件照合を意味しない。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-16 高校国語・共通テスト型の実用資料問題を改善
+
+- 共通テスト型5大問・47問のうち、実用資料（学校図書館の希望調査）に関する問2と問6が、どちらも「利用目的に応じて読書席と相談席を分ける」という同一の改善案を問う重複設問であることを確認。
+- 問2を、静かな席の希望者72人と相談席の希望者48人の差を求める資料計算（72−48＝24人）に差し替えた。問6は改善案の比較という元の役割を維持。
+- tests/common-test-audit.cjs に、差し替えた設問の問題文・正答24人・計算根拠を確認する回帰テストを追加。全47問、4択、正答位置バランス、5大問の37問出題構成の既存検査も維持。
+- 高校国語コミット：`2fbb58a86880a2ccf2b9d92355035f3931b8b3db`。Validate static site run `49692992200` success、UI and responsive audit run `49692992208` success、GitHub Pages deploy run `49692992204` success。Pages build and deployment run `49692990830` は確認時点で実行中（deploy to GitHub Pages step success、run final status not yet completed）。
+- 今回は資料問題の重複1組を改善した一次確認であり、全47問の意味的重複が完全にないことや、実際の共通テストとの全件同等性を意味しない。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
