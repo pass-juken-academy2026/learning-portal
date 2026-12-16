@@ -699,3 +699,5 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 最終コミットで確認したワークフロー：Validate static site run `49680318933` success、Static site validation run `49680318853` success、UI and responsive audit run `49680318895` success、Deploy static site to GitHub Pages run `49680318949` success。別系統の `pages build and deployment` run `49680315922` は確認時点で実行中。
 - 先行する未参照 `main-shell-app.js` 削除コミット `0aa26cd707d6684c75a3c490ef78147359f5e562` についても、静的検証・UI監査・Pagesデプロイを含む4ワークフローがすべて success と確認。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+- 追記：`pages build and deployment` run `49680315922` も completed / success を確認。中学数学の最終コミットに対する4系統の検証・デプロイがすべて成功。
