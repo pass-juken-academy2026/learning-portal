@@ -924,3 +924,13 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 高校国語最終コミット：`621bf55e4c08bf74810ba43d2780684e1f36cb2e`。Validate static site run `49691941261` success、UI and responsive audit run `49691941149` success、GitHub Pages deploy run `49691941141` success、Pages build and deployment run `49691939789` success。
 - 今回は基礎演習の3問について意味的な重複を減らした一次改善。高校国語46問すべての意味的重複を排除したことや、公式入試との全件照合を意味しない。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-16 高校国語・標準演習の設問形式の重複を改善
+
+- 高校国語の難易度別問題を再確認。標準問題の「学習時間と成績の相関から因果効果を判断するための追加条件」は、基礎・応用にも複数ある因果関係の検討と論点が重なるため差し替え。
+- 新設問は短い文章中の接続語「一方」の論理的な働きを問う問題。成果と別の問題点を対比する役割を正答とし、解説にも本文の対応関係を記載。
+- tests/difficulty-audit.cjs に問題文・正答・解説の回帰検査を追加。難易度別の問題数（基礎24・標準12・応用10）、標準・応用の正答位置配分、全46問の問題文完全一致重複検査は維持。
+- 最終コミット：`d32c3f133a69374ee1c3f6a90241db6d04d8e11e`。Validate static site run `49692613249` success、UI and responsive audit run `49692613382` success、GitHub Pages deploy run `49692613258` success、Pages build and deployment run `49692612114` success。
+- 今回は標準問題1問の論点重複を減らした一次改善。高校国語全46問の意味的重複が完全にないことや、公式入試との全件照合を意味しない。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
