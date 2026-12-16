@@ -721,3 +721,12 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - `tests/english-vocabulary-integrity.test.cjs` を更新し、基本・追加単語・熟語の全元データで「英語表現＋日本語訳」が完全一致する重複がないことを検査。元データ件数と有効バンク6,565件の検査も維持。
 - 英語サイト最終コミット `141a41e58a6b0c78479d0ec0399e37e0135cf0ba`。GitHub Actionsは Validate static site run `49681445849`、Static site validation run `49681445776`、English Common Test stimulus quality gate run `49681445766`、UI and responsive audit run `49681445919`、Deploy static site to GitHub Pages run `49681445735` がすべてsuccess。検証ジョブ内の「Check full vocabulary bank integrity」もsuccess。Pagesデプロイ完了を確認。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+## 高校理科・基礎問題の重複確認（2026-12-16）
+- 対象：生物・化学・物理・地学の基礎問題80問（各科目5単元×各4問）。問題文、正答、解説を確認。
+- 科目・単元をまたぐ問題文の完全一致は検出されなかった。
+- 物理「波」で、振動数5 Hz・波長2 mと、振動数5.0 Hz・波長2.0 mから波の速さを求める実質同一問題を確認。
+- 後者を「横波の説明」に差し替え、正答選択肢と解説を更新。tests/case-bank-audit.cjs に同種の重複再発を防ぐ回帰チェックを追加。
+- 共通テスト・発展・模試のケース問題148問は、今回、構造・形式検査と重複問題文の機械確認まで。全問の科学的妥当性を個別に再検証したものではない。
+- 変更コミット：d0eb0a2f1322c7111015c9781c09c9b04df0ae07。GitHub Actionsの結果は別途確認。
