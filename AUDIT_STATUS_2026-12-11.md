@@ -712,3 +712,12 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 最終コミット `1371dfea7390cc2e32f9c74158e76d1093bdf24e`。
 - 最終コミットのワークフロー：Validate static site run `49680677589` success、Static site validation run `49680677732` success、UI and responsive audit run `49680677722` success、English Common Test stimulus quality gate run `49680677744` success、Deploy static site to GitHub Pages run `49680677603` success、Pages build and deployment run `49680675735` success。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+### 2026-12-16 英語の単語・熟語の元データ重複削除
+
+- 英語サイト `junior-and-highschool-english/index.html` の基本単語115件・追加単語5,539件・追加熟語1,006件、計6,660レコードを英語表現と日本語訳の組み合わせで照合。
+- 英語表現・日本語訳がともに同じ重複33件を元データから削除。追加単語は18件減の5,521件、追加熟語は15件減の991件。基本単語115件は維持。元データ合計は6,627件となった。
+- 同じ英語表現でも日本語訳が異なるデータは、意味・用法の違いを誤って失わないよう削除せず保持。実際に出題される固有表現6,565件は変更なし。
+- `tests/english-vocabulary-integrity.test.cjs` を更新し、基本・追加単語・熟語の全元データで「英語表現＋日本語訳」が完全一致する重複がないことを検査。元データ件数と有効バンク6,565件の検査も維持。
+- 英語サイト最終コミット `141a41e58a6b0c78479d0ec0399e37e0135cf0ba`。GitHub Actionsは Validate static site run `49681445849`、Static site validation run `49681445776`、English Common Test stimulus quality gate run `49681445766`、UI and responsive audit run `49681445919`、Deploy static site to GitHub Pages run `49681445735` がすべてsuccess。検証ジョブ内の「Check full vocabulary bank integrity」もsuccess。Pagesデプロイ完了を確認。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
