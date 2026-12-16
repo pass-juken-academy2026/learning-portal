@@ -1000,3 +1000,14 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 高校国語最終コミット：`7b7b26aeab6d3d515a0d0fdb5dbe0b9c030f70f7`。Validate run `49695905074` success、UI/responsive audit run `49695905060` success、GitHub Pages deploy run `49695905118` success、Pages build/deployment run `49695903613` success。
 - これは現行のオリジナル問題の難易度区分を改善したもので、特定大学・年度の入試問題との完全な難易度一致を保証するものではない。全問の意味的重複が解消したとの判定でもない。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-16 高校国語・2026年度大学入学共通テストとの形式照合
+
+- 大学入試センター公開の令和8年度本試験問題と、Z会の2026年度分析を参照。2026年度は評論・小説・言語活動・古文・漢文の5領域、90分・200点。評論・小説の文章読解、実用文の複数資料の関連付け、古文・漢文の本文と別箇所の資料を含む読解が確認できる。
+- 通常演習46問は短い単問を中心とする基礎・標準・応用の練習バンクであり、実際の共通テストの文章量・複数資料構成・時間制約を再現するものではないと判定。通常演習を「公式試験と同等」と誤認させないよう、難易度選択欄に「本サイト内の学習段階の目安」であることと、共通テスト型演習を併用する案内を追加。
+- tests/difficulty-audit.cjs に上記注意書きの回帰テストを追加。
+- 参照：大学入試センター「令和８年度 本試験の問題」https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_honshiken_mondai.html 、Z会「国語 – 2026年度共通テストの分析＆対策の指針」https://www.zkai.co.jp/kyotsu-test/bunseki/kokugo/
+- 高校国語最終コミット：`a54289b79e3cdfc99fd98a177626392cf8d8d7c2`。Validate run `49696193357` success、UI/responsive audit run `49696193205` success、GitHub Pages deploy run `49696193351` success、Pages build/deployment run `49696191431` success。
+- 今回の照合は2026年度共通テストの形式・要求技能との比較であり、全国の全大学・全入試方式との難易度一致を保証するものではない。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
