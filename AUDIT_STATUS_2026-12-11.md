@@ -1152,3 +1152,34 @@ GitHubアカウントの認証設定・Security log・共同作業者等は、�
 - 最終コミット：`d408bb4de5eb2e7184dfba676a0f554a6992cccb`。Validate run `49954033582` success、UI/responsive audit run `49954033639` success、GitHub Pages deploy run `49954033865` success。
 - 今回は確認できた技能の近接を修正したもので、256問すべての意味的重複がゼロになったとの保証ではない。完全一致重複検査と意味的監査は区別する。
 - 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-17 英語・英単語重複の統合
+
+- 最新の `junior-and-highschool-english/index.html` と `tests/english-vocabulary-integrity.test.cjs` を確認。基礎語彙115件、追加単語5,521件、追加熟語991件、元データ計6,627件。
+- 同一英語表現が重複する62組を確認。出題用語彙の生成時に同じ英語表現を1項目へ統合し、日本語訳の異なる部分は既存項目の訳に追加して保持する方式へ変更。英語表現の正規化はNFKC・前後空白除去・小文字化・連続空白統一。
+- 統合後の有効語彙数は6,565件。重複英語表現は1件ずつとなり、複数の日本語訳も回帰テストで保持を確認。完全一致の英語・日本語ペア重複なし、難易度・選択肢・IDの検査も維持。
+- 最終コミット：`8d2658e14e29168f8cbeed62732f5f07b2f81788`。Validate run `49955211942` success、Static site validation run `49955212031` success、UI/responsive audit run `49955211977` success、GitHub Pages deploy run `49955212161` success、Pages build/deployment run `49955209621` success、English Common Test quality gate run `49955212283` success。
+- 有料API・有料サービス・ログイン・個人情報収集の追加なし。
+
+
+### 2026-12-17 全11リポジトリ・最新mainの最終ワークフロー確認
+
+各リポジトリの最新 `main` SHA と、同一SHAを対象にした検証・UI/responsive・GitHub Pages deployの成功を照合。全11リポジトリで一致を確認。
+
+| リポジトリ | 最新main SHA（短縮） | Validate | UI audit | Pages deploy |
+|---|---|---|---|---|
+| learning-portal | `5820c00b` | success | success | success |
+| junior-and-highschool-english | `8d2658e1` | success | success | success |
+| junior-math | `e435fcf7` | success | success | success |
+| junior-japanese | `42e05152` | success | success | success |
+| junior-science | `8a72533f` | success | success | success |
+| junior-social-studies | `1ba63ffa` | success | success | success |
+| highschool-japanese | `545ada5a` | success | success | success |
+| highschool-math | `662a80e6` | success | success | success |
+| highschool-science | `5721d752` | success | success | success |
+| highschool-social-studies | `d408bb4d` | success | success | success |
+| highschool-information | `89d6e5ba` | success | success | success |
+
+- ポータル自体のValidate・UI/responsive・11リポジトリ横断HTML fragment audit・Pages deployも、同一最新main `5820c00b18b406820b46aaa7fa8a701dd067d242` に対してすべてsuccess。
+- これは2026-12-17の確認時点でのワークフロー結果であり、将来の変更や公開状態を恒久保証するものではない。各サイトの内容がすべて完成したことを意味するものでもない。
